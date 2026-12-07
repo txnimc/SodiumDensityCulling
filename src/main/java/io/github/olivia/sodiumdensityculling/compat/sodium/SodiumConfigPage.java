@@ -101,7 +101,7 @@ public final class SodiumConfigPage implements ConfigEntryPoint {
             .setNonTintedIcon(id("icon.png"))
             .setColorTheme(builder.createColorTheme().setBaseThemeRGB(0x97E060))   // the green of the mod's logo
             .addPage(builder.createOptionPage()
-                .setName(Component.translatable(MOD + ".name"))
+                .setName(Component.translatable(MOD + ".options.page"))
                 .addOptionGroup(culling)
                 .addOptionGroup(entities)
                 .addOptionGroup(sections));

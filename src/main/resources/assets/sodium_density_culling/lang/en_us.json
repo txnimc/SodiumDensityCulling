@@ -1,5 +1,6 @@
 {
   "sodium_density_culling.name": "Sodium Density Culling",
+  "sodium_density_culling.options.page": "Density Culling",
   "sodium_density_culling.options.mode": "Mode",
   "sodium_density_culling.options.mode.off": "Off",
   "sodium_density_culling.options.mode.low": "Low",
