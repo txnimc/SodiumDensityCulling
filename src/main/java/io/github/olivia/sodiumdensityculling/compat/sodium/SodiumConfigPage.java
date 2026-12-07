@@ -97,7 +97,9 @@ public final class SodiumConfigPage implements ConfigEntryPoint {
                 }, () -> toHalves(current().boundaryMargin())));
 
         builder.registerOwnModOptions()
+            .setName("Density Culling")   // in Sodium's menu "Sodium" would be said twice
             .setNonTintedIcon(id("icon.png"))
+            .setColorTheme(builder.createColorTheme().setBaseThemeRGB(0x97E060))   // the green of the mod's logo
             .addPage(builder.createOptionPage()
                 .setName(Component.translatable(MOD + ".name"))
                 .addOptionGroup(culling)
