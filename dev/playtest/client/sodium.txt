@@ -1,0 +1,76 @@
+# Sodium's settings page (src/.../compat/sodium). Needs Sodium in the run, so 1.21.1 or later and no --no-dev-mods.
+# Options are changed through Sodium's own option objects and applied like its Apply button does
+# (compat/sodium/SodiumPlaytest); `config_is` then reads the settings reloaded from the properties file.
+# Leaves the settings at their defaults (Mode HIGH), so client/pens.txt still sees 8 and 4 at 16 and 32 blocks.
+
+hud off
+cmd time set 6000
+cmd weather clear
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 40
+java mod_loaded
+java sodium_page
+
+# custom tiers in the file, as a player could have: Mode offers CUSTOM, and shows it
+java config_set enabled true
+java config_set tiers 24:8
+java sodium_modes OFF LOW HIGH CUSTOM
+java sodium_open
+wait 10
+shot page_1_custom
+close
+wait 5
+
+# LOW: the preset; CUSTOM is gone once the file's tiers are a preset
+java sodium_set mode LOW
+java config_is enabled true
+java config_is tiers 16:6, 32:2, 64:1
+java sodium_modes OFF LOW HIGH
+
+# OFF: enabled=false, tiers kept, the other options greyed out
+java sodium_set mode OFF
+java config_is enabled false
+java config_is tiers 16:6, 32:2, 64:1
+java sodium_enabled per_type false
+java sodium_enabled boundary_margin false
+java sodium_open
+wait 10
+shot page_2_off
+close
+wait 5
+
+# HIGH: the default preset
+java sodium_set mode HIGH
+java config_is enabled true
+java config_is tiers 16:8, 32:4, 64:2
+java sodium_enabled per_type true
+
+# the other settings, each changed and put back
+java sodium_set per_type false
+java config_is per_type false
+java sodium_set per_type true
+java config_is per_type true
+java sodium_set only_living false
+java config_is only_living false
+java sodium_set only_living true
+java sodium_set keep_named false
+java config_is keep_named false
+java sodium_set keep_named true
+java config_is keep_named true
+# the slider is in half blocks
+java sodium_set boundary_margin 7
+java config_is boundary_margin 3.5
+java sodium_set boundary_margin 4
+java config_is boundary_margin 2.0
+
+java sodium_open
+wait 10
+shot page_3_high
+java sodium_excluded
+wait 10
+shot page_4_excluded_entities
+close
+wait 5
+java config_is excluded_entities minecraft:armor_stand
+
+logged config_saved /sodium_density_culling\.properties saved/

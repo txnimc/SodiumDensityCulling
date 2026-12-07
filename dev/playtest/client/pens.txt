@@ -1,0 +1,148 @@
+# Two crowded pens far apart, to see the culling tiers with your own eyes:
+#   20 sheep in a fenced pen at x 0..7, z 48..55    (section x 0)
+#   20 cows  in a fenced pen at x 64..71, z 48..55  (section x 4)
+# (48 blocks south of the world origin, where client/smoke.txt starts and walks east, so the two scripts can
+# share a test world)
+# Each pen fits inside one 16x16x16 section, so each pen is one group. With the default tiers (16:8, 32:4, 64:2):
+#   from a neighbouring section          -> all 20 drawn
+#   one section in between (16+ blocks)  -> 8 drawn
+#   two sections in between (32+ blocks) -> 4 drawn
+# The animals keep their AI, so they wander inside the pens: the hidden ones must stay the same (no flicker).
+#
+# After a run the world keeps the pens: start the game (./gradlew :<target>:runClient) and open the "playtest"
+# world from Singleplayer to walk around yourself. Settings: run/config/sodium_density_culling.properties
+# (changes apply while the game runs).
+
+hud off
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+cmd gamemode creative @a
+# between the pens, so both are loaded
+cmd tp @a 32 -60 40 0 0
+wait 20
+
+# remove the animals (and their drops) of earlier runs
+cmd execute as @e[type=minecraft:sheep] run kill @s
+cmd execute as @e[type=minecraft:cow] run kill @s
+wait 5
+cmd execute as @e[type=minecraft:item] run kill @s
+# the pens used to be at z 0..7, in smoke.txt's way: take down their fences in worlds from older runs
+# (fence first, then air: a fill that changes nothing is an error, and a fresh world has no old fences)
+cmd fill 0 -60 0 7 -60 7 minecraft:oak_fence
+cmd fill 0 -60 0 7 -60 7 minecraft:air
+cmd fill 64 -60 0 71 -60 7 minecraft:oak_fence
+cmd fill 64 -60 0 71 -60 7 minecraft:air
+
+# the sheep pen
+cmd fill 0 -60 48 7 -60 55 minecraft:oak_fence
+cmd fill 1 -60 49 6 -60 54 minecraft:air
+cmd summon minecraft:sheep 1.5 -60 49.5
+cmd summon minecraft:sheep 2.5 -60 49.5
+cmd summon minecraft:sheep 3.5 -60 49.5
+cmd summon minecraft:sheep 4.5 -60 49.5
+cmd summon minecraft:sheep 5.5 -60 49.5
+cmd summon minecraft:sheep 1.5 -60 50.5
+cmd summon minecraft:sheep 2.5 -60 50.5
+cmd summon minecraft:sheep 3.5 -60 50.5
+cmd summon minecraft:sheep 4.5 -60 50.5
+cmd summon minecraft:sheep 5.5 -60 50.5
+cmd summon minecraft:sheep 1.5 -60 51.5
+cmd summon minecraft:sheep 2.5 -60 51.5
+cmd summon minecraft:sheep 3.5 -60 51.5
+cmd summon minecraft:sheep 4.5 -60 51.5
+cmd summon minecraft:sheep 5.5 -60 51.5
+cmd summon minecraft:sheep 1.5 -60 52.5
+cmd summon minecraft:sheep 2.5 -60 52.5
+cmd summon minecraft:sheep 3.5 -60 52.5
+cmd summon minecraft:sheep 4.5 -60 52.5
+cmd summon minecraft:sheep 5.5 -60 52.5
+
+# the cow pen
+cmd fill 64 -60 48 71 -60 55 minecraft:oak_fence
+cmd fill 65 -60 49 70 -60 54 minecraft:air
+cmd summon minecraft:cow 65.5 -60 49.5
+cmd summon minecraft:cow 66.5 -60 49.5
+cmd summon minecraft:cow 67.5 -60 49.5
+cmd summon minecraft:cow 68.5 -60 49.5
+cmd summon minecraft:cow 69.5 -60 49.5
+cmd summon minecraft:cow 65.5 -60 50.5
+cmd summon minecraft:cow 66.5 -60 50.5
+cmd summon minecraft:cow 67.5 -60 50.5
+cmd summon minecraft:cow 68.5 -60 50.5
+cmd summon minecraft:cow 69.5 -60 50.5
+cmd summon minecraft:cow 65.5 -60 51.5
+cmd summon minecraft:cow 66.5 -60 51.5
+cmd summon minecraft:cow 67.5 -60 51.5
+cmd summon minecraft:cow 68.5 -60 51.5
+cmd summon minecraft:cow 69.5 -60 51.5
+cmd summon minecraft:cow 65.5 -60 52.5
+cmd summon minecraft:cow 66.5 -60 52.5
+cmd summon minecraft:cow 67.5 -60 52.5
+cmd summon minecraft:cow 68.5 -60 52.5
+cmd summon minecraft:cow 69.5 -60 52.5
+
+# `execute if entity` answers "Test passed, count: N" ("Count: N" on 26.x)
+expect sheep_in_pen /[Cc]ount: 20\b/ execute if entity @e[type=minecraft:sheep,x=0,y=-61,z=48,dx=8,dy=4,dz=8]
+expect cows_in_pen /[Cc]ount: 20\b/ execute if entity @e[type=minecraft:cow,x=64,y=-61,z=48,dx=8,dy=4,dz=8]
+java mod_loaded
+
+# --- sheep, looking east at the pen ---
+# neighbouring section (x -16..-1): nothing culled
+cmd tp @a -12 -60 52.5 -90 8
+look -90 8
+wait 60
+java rendered minecraft:sheep 20
+shot sheep_1_near_all
+
+# one section in between (x -32..-17): 16+ blocks, 8 drawn
+cmd tp @a -24 -60 52.5 -90 5
+look -90 5
+wait 40
+java rendered minecraft:sheep 8
+shot sheep_2_tier16_eight
+java hidden_snapshot
+# the sheep keep wandering for 5 seconds: the same ones must stay hidden
+wait 100
+java hidden_unchanged
+# walking around inside the same section changes nothing either
+cmd tp @a -19 -60 54.5 -90 5
+look -90 5
+wait 20
+java hidden_unchanged
+java rendered minecraft:sheep 8
+
+# two sections in between (x -48..-33): 32+ blocks, 4 drawn
+cmd tp @a -40 -60 52.5 -90 3
+look -90 3
+wait 40
+java rendered minecraft:sheep 4
+shot sheep_3_tier32_four
+# the same view without culling, for comparison
+java culling off
+wait 10
+java rendered minecraft:sheep 20
+shot sheep_4_tier32_culling_off
+java culling on
+wait 10
+java rendered minecraft:sheep 4
+
+# --- cows, looking west at the pen ---
+cmd tp @a 84 -60 52.5 90 8
+look 90 8
+wait 60
+java rendered minecraft:cow 20
+shot cows_1_near_all
+cmd tp @a 100 -60 52.5 90 5
+look 90 5
+wait 40
+java rendered minecraft:cow 8
+shot cows_2_tier16_eight
+cmd tp @a 116 -60 52.5 90 3
+look 90 3
+wait 40
+java rendered minecraft:cow 4
+shot cows_3_tier32_four
+
+logged config_loaded /sodium_density_culling\.properties loaded/

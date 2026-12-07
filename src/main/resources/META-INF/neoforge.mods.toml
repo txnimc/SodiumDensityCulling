@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "${license}"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${homepage}"
+${icon_key} = "assets/sodium_density_culling/icon.png"
+description = '''${description}'''
+displayTest = "IGNORE_ALL_VERSION"
+
+# Sodium 0.8+ finds the settings page here (compat/sodium; never loaded without Sodium)
+[modproperties.${id}]
+"sodium:config_api_user" = "io.github.olivia.sodiumdensityculling.compat.sodium.SodiumConfigPage"
+
+[[mixins]]
+config = "sodium_density_culling.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc},${mc_next})"
+ordering = "NONE"
+side = "BOTH"

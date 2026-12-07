@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${author}"],
+  "contact": { "homepage": "${homepage}" },
+  "license": "${license}",
+  "icon": "assets/sodium_density_culling/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.olivia.sodiumdensityculling.platform.fabric.FabricEntry"],
+    "client": ["io.github.olivia.sodiumdensityculling.platform.fabric.FabricClientEntry"],
+    "sodium:config_api_user": ["io.github.olivia.sodiumdensityculling.compat.sodium.SodiumConfigPage"]
+  },
+  "mixins": ["sodium_density_culling.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "${mc_range}",
+    "java": ">=${java}"
+  }
+}

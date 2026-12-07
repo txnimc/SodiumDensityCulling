@@ -1,0 +1,5 @@
+[
+  {"from": "Identifier", "to": "ResourceLocation", "when": "<1.21.11", "files": "^Sodium(ConfigPage|Playtest)\.java$"},
+  {"from": "Minecraft.getInstance().gui.setScreen(", "to": "Minecraft.getInstance().setScreen(", "when": "<26.3", "files": "^Sodium(ConfigPage|Playtest)\.java$"},
+  {"from": "Minecraft.getInstance().gui.screen()", "to": "Minecraft.getInstance().screen", "when": "<26.3", "files": "^SodiumPlaytest\.java$"}
+]
