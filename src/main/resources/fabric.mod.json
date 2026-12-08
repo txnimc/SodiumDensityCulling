@@ -10,9 +10,9 @@
   "icon": "assets/sodium_density_culling/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["io.github.olivia.sodiumdensityculling.platform.fabric.FabricEntry"],
-    "client": ["io.github.olivia.sodiumdensityculling.platform.fabric.FabricClientEntry"],
-    "sodium:config_api_user": ["io.github.olivia.sodiumdensityculling.compat.sodium.SodiumConfigPage"]
+    "main": ["ol1v3.sodiumdensityculling.platform.fabric.FabricEntry"],
+    "client": ["ol1v3.sodiumdensityculling.platform.fabric.FabricClientEntry"],
+    "sodium:config_api_user": ["ol1v3.sodiumdensityculling.compat.sodium.SodiumConfigPage"]
   },
   "mixins": ["sodium_density_culling.mixins.json"],
   "depends": {

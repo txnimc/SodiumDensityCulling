@@ -14,7 +14,7 @@ displayTest = "IGNORE_ALL_VERSION"
 
 # Sodium 0.8+ finds the settings page here (compat/sodium; never loaded without Sodium)
 [modproperties.${id}]
-"sodium:config_api_user" = "io.github.olivia.sodiumdensityculling.compat.sodium.SodiumConfigPage"
+"sodium:config_api_user" = "ol1v3.sodiumdensityculling.compat.sodium.SodiumConfigPage"
 
 [[mixins]]
 config = "sodium_density_culling.mixins.json"
