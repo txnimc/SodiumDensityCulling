@@ -38,10 +38,10 @@ optional: without it the mod works the same and the page is never loaded.
 
 ## Seeing it
 
-`python dev/playtest/playtest.py client --target 26.3-fabric --script dev/playtest/client/pens.txt` builds a pen of 20
+`python dev/playtest/playtest.py client --target 26.4-fabric --script dev/playtest/client/pens.txt` builds a pen of 20
 sheep and one of 20 cows far apart, checks that 20 / 8 / 4 of them are drawn from the three distances, that the hidden
 ones don't change while the animals wander, and takes screenshots (with culling off for comparison) into
-`dev/playtest/out/26.3-fabric-client-pens/shots/`. The world keeps the pens: start the game and open the "playtest"
+`dev/playtest/out/26.4-fabric-client-pens/shots/`. The world keeps the pens: start the game and open the "playtest"
 world to walk around them yourself.
 
 Built from one source tree for Fabric, NeoForge and Forge across Minecraft versions with
@@ -50,7 +50,7 @@ Built from one source tree for Fabric, NeoForge and Forge across Minecraft versi
 
 | Minecraft | Loaders |
 |---|---|
-| 26.3 | Fabric, NeoForge |
+| 26.4 | Fabric, NeoForge |
 | 26.1.2 | Fabric, NeoForge |
 | 1.21.1 | Fabric, NeoForge |
 | 1.20.1 | Fabric, Forge |
@@ -61,5 +61,5 @@ Needs JDK 25 for Gradle (other JDKs are downloaded as needed).
 
 ```
 ./gradlew dist          # all jars into dist/
-./gradlew :26.3-fabric:runClient
+./gradlew :26.4-fabric:runClient
 ```
