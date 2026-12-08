@@ -150,7 +150,7 @@ public final class SodiumConfigPage implements ConfigEntryPoint {
     }
 
     /** Opens [screen] (Minecraft.setScreen before 26.3: dev/renames.json). */
-    static void show(Screen screen) {
+    public static void show(Screen screen) {
         Minecraft.getInstance().gui.setScreen(screen);
     }
 

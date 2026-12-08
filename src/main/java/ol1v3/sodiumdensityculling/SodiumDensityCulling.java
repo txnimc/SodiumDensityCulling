@@ -1,7 +1,6 @@
 package ol1v3.sodiumdensityculling;
 
 import ol1v3.sodiumdensityculling.platform.Platform;
-import ol1v3.sodiumdensityculling.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +18,6 @@ public final class SodiumDensityCulling {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }

@@ -1,14 +1,67 @@
 {
   "tiers": {
     "quick": [
-      {"targets": ["26.3-fabric"], "mode": "server", "script": "server/smoke.txt"}
+      {
+        "targets": [
+          "26.3-fabric"
+        ],
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
     ],
     "servers": [
-      {"targets": "all", "mode": "server", "script": "server/smoke.txt"}
+      {
+        "targets": "all",
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
     ],
     "full": [
-      {"targets": "all", "mode": "server", "script": "server/smoke.txt"},
-      {"targets": "all", "mode": "client", "script": "client/smoke.txt"}
+      {
+        "targets": "all",
+        "mode": "server",
+        "script": "server/smoke.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/pens.txt",
+        "fresh": true
+      },
+      {
+        "targets": [
+          "26.3-fabric",
+          "26.3-neoforge",
+          "26.1.2-fabric",
+          "26.1.2-neoforge",
+          "1.21.1-fabric",
+          "1.21.1-neoforge"
+        ],
+        "mode": "client",
+        "script": "client/sodium.txt"
+      }
+    ],
+    "pens": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/pens.txt",
+        "fresh": true
+      }
+    ],
+    "sodium": [
+      {
+        "targets": [
+          "26.3-fabric",
+          "26.3-neoforge",
+          "26.1.2-fabric",
+          "26.1.2-neoforge",
+          "1.21.1-fabric",
+          "1.21.1-neoforge"
+        ],
+        "mode": "client",
+        "script": "client/sodium.txt"
+      }
     ]
   }
 }

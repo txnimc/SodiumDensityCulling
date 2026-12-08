@@ -15,11 +15,11 @@ import net.minecraft.network.chat.Component;
  * The excluded_entities setting as a text field (Sodium's config API has no text option): opened from the button on
  * the Sodium settings page, saved to the properties file on Done. Only reached through {@link SodiumConfigPage}.
  */
-final class ExcludedEntitiesScreen extends Screen {
+public final class ExcludedEntitiesScreen extends Screen {
     private final Screen parent;
     private EditBox field;
 
-    ExcludedEntitiesScreen(Screen parent) {
+    public ExcludedEntitiesScreen(Screen parent) {
         super(SodiumConfigPage.text("excluded_entities.title"));
         this.parent = parent;
     }
