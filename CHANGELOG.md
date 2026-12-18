@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Updated to 26.4.1
+
 ## 1.0.0
 
 - First release
