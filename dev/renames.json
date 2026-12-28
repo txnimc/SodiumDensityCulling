@@ -1,7 +1,4 @@
 [
-  {"from": "Identifier", "to": "ResourceLocation", "when": "<1.21.11", "files": "^Sodium(ConfigPage|Playtest)\\.java$"},
-  {"from": "Minecraft.getInstance().gui.setScreen(", "to": "Minecraft.getInstance().setScreen(", "when": "<26.3", "files": "^Sodium(ConfigPage|Playtest)\\.java$"},
-  {"from": "Minecraft.getInstance().gui.screen()", "to": "Minecraft.getInstance().screen", "when": "<26.3", "files": "^SodiumPlaytest\\.java$"},
   {"from": "org.slf4j.LoggerFactory", "to": "org.apache.logging.log4j.LogManager", "when": "<1.17"},
   {"from": "org.slf4j.Logger", "to": "org.apache.logging.log4j.Logger", "when": "<1.17"},
   {"regex": "\\bLoggerFactory\\.getLogger\\(", "to": "LogManager.getLogger(", "when": "<1.17"},

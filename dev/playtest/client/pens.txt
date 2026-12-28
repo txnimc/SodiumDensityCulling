@@ -21,7 +21,10 @@ cmd weather clear
 cmd gamemode creative @a
 # between the pens, so both are loaded
 cmd tp @a 32 -60 40 0 0
-wait 20
+# held loaded: on a busy computer the chunks of the far pen can take a while
+cmd forceload add 0 0 71 55
+wait 100
+until chunks
 
 # remove the animals (and their drops) of earlier runs
 cmd execute as @e[type=minecraft:sheep] run kill @s
@@ -145,4 +148,14 @@ wait 40
 java rendered minecraft:cow 4
 shot cows_3_tier32_four
 
+# --- the settings file: a change is written and used, then the defaults come back ---
+java config_set tiers 16:6, 32:2, 64:1
+java config_is tiers 16:6, 32:2, 64:1
+wait 10
+java rendered minecraft:cow 2
+java config_set tiers 16:8, 32:4, 64:2
+wait 10
+java rendered minecraft:cow 4
+
+logged config_saved /sodium_density_culling\.properties saved/
 logged config_loaded /sodium_density_culling\.properties loaded/

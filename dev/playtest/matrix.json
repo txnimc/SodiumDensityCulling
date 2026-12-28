@@ -27,18 +27,6 @@
         "mode": "client",
         "script": "client/pens.txt",
         "fresh": true
-      },
-      {
-        "targets": [
-          "1.19.2-fabric",
-          "1.19.2-forge",
-          "1.18.2-fabric",
-          "1.18.2-forge",
-          "1.16.5-fabric",
-          "1.16.5-forge"
-        ],
-        "mode": "client",
-        "script": "client/sodium.txt"
       }
     ],
     "pens": [
@@ -47,20 +35,6 @@
         "mode": "client",
         "script": "client/pens.txt",
         "fresh": true
-      }
-    ],
-    "sodium": [
-      {
-        "targets": [
-          "1.19.2-fabric",
-          "1.19.2-forge",
-          "1.18.2-fabric",
-          "1.18.2-forge",
-          "1.16.5-fabric",
-          "1.16.5-forge"
-        ],
-        "mode": "client",
-        "script": "client/sodium.txt"
       }
     ]
   }

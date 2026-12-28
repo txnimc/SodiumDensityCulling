@@ -77,7 +77,12 @@ public final class DensityCuller {
     }
 
     private static boolean eligible(Entity e, Entity camera) {
-        if (e == camera || e instanceof Player || e.isRemoved()) return false;
+        if (e == camera || e instanceof Player) return false;
+        //? if >=1.17 {
+        if (e.isRemoved()) return false;
+        //?} else {
+        /*if (e.removed) return false;
+        *///?}
         if (config.onlyLiving() && !(e instanceof LivingEntity)) return false;
         if (config.keepNamed() && e.hasCustomName()) return false;
         // a rider or its mount alone would look broken
