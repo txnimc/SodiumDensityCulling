@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "${id}",
+    "name": "${name}",
+    "description": "${description}",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "${homepage}",
+    "authorList": ["${author}"],
+    "logoFile": "assets/${id}/icon.png"
+  }
+]
