@@ -18,21 +18,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityRenderDispatcher.class)
 public abstract class EntityRenderDispatcherMixin {
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-    //? if >=26.3 {
-    private void sodium_density_culling$cull(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTick, CallbackInfoReturnable<Boolean> cir) {
-    //?} else {
-    /*private void sodium_density_culling$cull(Entity entity, Frustum frustum, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
-    *///?}
+    private void sodium_density_culling$cull(Entity entity, Frustum frustum, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
         if (DensityCuller.isHidden(entity)) cir.setReturnValue(false);
     }
 
     /** Playtests only: counts what is really drawn, after the culling and the game's own frustum and distance checks. */
     @Inject(method = "shouldRender", at = @At("RETURN"))
-    //? if >=26.3 {
-    private void sodium_density_culling$count(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTick, CallbackInfoReturnable<Boolean> cir) {
-    //?} else {
-    /*private void sodium_density_culling$count(Entity entity, Frustum frustum, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
-    *///?}
+    private void sodium_density_culling$count(Entity entity, Frustum frustum, double camX, double camY, double camZ, CallbackInfoReturnable<Boolean> cir) {
         if (DensityCuller.counting() && cir.getReturnValueZ()) DensityCuller.countDrawn(entity);
     }
 }

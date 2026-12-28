@@ -55,8 +55,5 @@ public final class Checks implements CheckSet {
             return ol1v3.comparator.api.Checks.result(true, "culling " + (on ? "on" : "off") + ", tiers " + DensityCuller.config().tiers());
         });
         // the Sodium settings page: that class needs Sodium, and 1.20.1 has none
-        //? if >=1.21 {
-        if (Platform.get().isModLoaded("sodium")) SodiumPlaytest.register();
-        //?}
     }
 }
